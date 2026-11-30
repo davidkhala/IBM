@@ -12,7 +12,7 @@ set -e
 BASE_DN=${BASE_DN:-dc=example,dc=com}
 STORAGE=${STORAGE:-2Gi}
 # Name of this LDAP provider in BobIdp (Keycloak component display name; do not change after the initial configuration)
-IDP_NAME=389-ds
+IDP_NAME="389-ds"
 IDP_CONFIG="$(cd "$(dirname "$0")" && pwd)/../../config/config-idp.yaml"
 # Secret names referenced by bobctl configure-idp; must match config-idp.yaml
 BIND_SECRET=${BIND_SECRET:-corp-ldap-bind}
@@ -430,7 +430,7 @@ uninstall() {
 	oc delete certificate ds389-tls ds389-ca -n ibm-bob --ignore-not-found
 	oc delete issuer ds389-ca-issuer ds389-selfsigned -n ibm-bob --ignore-not-found
 	oc delete secret ds389-tls ds389-ca ds389-admin $BIND_SECRET $CA_SECRET -n ibm-bob --ignore-not-found
-	echo "# To remove PVC ds389-data completely, run `oc delete pvc ds389-data -n ibm-bob`"
+	echo "# To remove PVC ds389-data completely, run \`oc delete pvc ds389-data -n ibm-bob\`"
 }
 
 $@
