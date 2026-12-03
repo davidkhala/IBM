@@ -101,6 +101,21 @@ x-providers:
       max_input_tokens: 262144
       supports_vision: false
       mode: chat
+  # IBM Consulting Advantage
+  consulting_advantage: &ica
+    openai_compatible:
+      model: gemini-3.7-flash
+      base_url: https://api.servicesessentials.ibm.com/  # `/v1/chat/completions` will be appended
+      api_key: env.ICA_API_KEY
+    model_info:
+      exposed: true
+      provider: google
+      family: gemini
+      max_input_tokens: 270000
+      max_output_tokens: 20000
+      supports_prompt_caching: true
+      supports_vision: true
+      mode: chat
 
 # ── Models ────────────────────────────────────────────────────────────────────
 models:
@@ -109,14 +124,14 @@ models:
   # Change <<: *isvc to eg. *azure, *bedrock, or *gemini to
   # switch providers / models to one fully configured above
   - &chat_llm
-    <<: *azure                     # ← TODO change provider here
+    <<: *ica                     # ← TODO change provider here
     model_name: premium-ide
 
   # ── Aliases ───────────────────────────────────────────────────────────────────
-  - <<: *bedrock                    # ← TODO change provider here
+  - <<: *ica                    # ← TODO change provider here
     model_name: security            
 
-  - <<: *gemini                     # ← TODO change provider here
+  - <<: *ica                     # ← TODO change provider here
     model_name: background
 
 

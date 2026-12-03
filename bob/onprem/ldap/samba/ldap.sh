@@ -1,10 +1,11 @@
 set -e
 
 # Deploy a Samba AD DC inside OpenShift (CRC) as the "ad" LDAPS backend for BobIdp (simulates Microsoft AD).
-# Usage: ./ad.sh <function> [args]
-#   ./ad.sh deploy                           # certificates + image build + deployment + directory init + create the Secrets bobctl needs
-#   ./ad.sh addUser <uid> <mail>             # password is entered interactively at the prompt (must satisfy AD complexity rules)
-#   ./ad.sh status | listUsers | idpInject [config file] | image | uninstall
+# Usage: ./ldap.sh <function> [args]
+#   ./ldap.sh deploy                           # certificates + image build + deployment + directory init + create the Secrets bobctl needs
+#   ./ldap.sh addUser <uid> <mail>             # password is entered interactively at the prompt (must satisfy AD complexity rules)
+#   ./ldap.sh deleteUser <uid>                 # asks for confirmation; Administrator, Guest, krbtgt and bob-svc are refused
+#   ./ldap.sh status | listUsers | idpInject [config file] | image | uninstall
 #
 # LDAPS address: ldaps://samba-ad.ibm-bob.svc.cluster.local:636  (matches the certificate SAN;
 # if you change the Service name or namespace, also change the dnsNames in certs, the Service in workload, listUsers, and _idpItem)
@@ -327,6 +328,37 @@ addUser() {
 	# The password goes through stdin, not through the local command line
 	printf '%s\n' "$pw" | _exec sh -c \
 		'IFS= read -r pw; exec samba-tool user create "$1" "$pw" --mail-address="$2" --given-name="$1" --surname="$1"' _ "$uid" "$mail"
+}
+
+# Delete a user from the directory. Built-in accounts and the bind account bob-svc are refused.
+# This only removes the AD account; it does not touch the copy that was already synced into Keycloak/Bob.
+deleteUser() {
+	local uid=$1 answer
+	if [ -z "$uid" ]; then
+		echo "usage: $0 deleteUser <uid>" >&2
+		return 1
+	fi
+	case "$uid" in
+	Administrator | Guest | krbtgt | bob-svc)
+		echo "# refusing to delete protected account ${uid}" >&2
+		return 1
+		;;
+	esac
+	if ! _exists "$uid"; then
+		echo "# user ${uid} does not exist, skip"
+		return
+	fi
+	if [ -t 0 ]; then
+		read -rp "Delete user ${uid}? [y/N] " answer
+		case "$answer" in
+		y | Y) ;;
+		*)
+			echo "# cancelled"
+			return 1
+			;;
+		esac
+	fi
+	_exec samba-tool user delete "$uid"
 }
 
 deploy() {
