@@ -43,7 +43,7 @@ bob:
   # bob.<instanceNamespace>.<externalDomain> and <service>.<instanceNamespace>.<externalDomain>.
   # On OpenShift it is detected automatically from the cluster ingress configuration.
   # Required on plain Kubernetes. It cannot be changed after installation.
-  externalDomain: apps-crc.testing # TODO
+  externalDomain: apps-crc.testing # TODO example.ngrok.app|
 
   # Enable Retrieval-Augmented Generation (RAG).
   # When true, OpenSearch is automatically included in the deployment and image mirroring.
@@ -93,5 +93,5 @@ bob:
       AWS_SECRET_ACCESS_KEY: ""   # AWS secret access key for Bedrock model access
       AZURE_API_KEY: ""           # API key for Azure OpenAI model access
       GEMINI_CREDENTIALS: ""      # Service-account JSON, base64-encoded, single line
-      MY_INFERENCE_API_KEY: ""    # API key for a custom inference service
+      ICA_API_KEY: "sk-8b7cd87ec1ec4abea38dca8c168453d8"    # API key for IBM Consulting Advantage
   

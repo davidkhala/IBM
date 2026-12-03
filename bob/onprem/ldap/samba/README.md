@@ -12,16 +12,17 @@ ldaps://samba-ad.ibm-bob.svc.cluster.local:636
 
 | File | Purpose |
 | ---- | ------- |
-| [`ad.sh`](./ad.sh) | Deploys and maintains Samba AD: certificates, image build, workload, bind account, Secrets, users, and writes to `config-idp.yaml` |
+| [`ldap.sh`](./ldap.sh) | Deploys and maintains Samba AD: certificates, image build, workload, bind account, Secrets, users, and writes to `config-idp.yaml` |
 | [`Dockerfile`](./Dockerfile) | Debian bookworm + Samba AD DC packages (there is no official Samba DC image, and RHEL/UBI does not ship the DC role) |
 | [`entrypoint.sh`](./entrypoint.sh) | Provisions the domain on first start, then runs `samba` in the foreground; enables LDAPS when `/tls` is mounted |
 
 ## Usage
 
 ```bash
-./ad.sh deploy                         # everything below, idempotent
-./ad.sh addUser alice alice@example.com   # password entered interactively, must meet AD complexity
-./ad.sh status | listUsers | testFromKeycloak
+./ldap.sh deploy                         # everything below, idempotent
+./ldap.sh addUser alice alice@example.com   # password entered interactively, must meet AD complexity
+./ldap.sh deleteUser alice                 # asks for confirmation; Administrator, Guest, krbtgt and bob-svc are refused
+./ldap.sh status | listUsers | testFromKeycloak
 ./admin.sh configureIdp                # from the onprem directory, applies config-idp.yaml
 ./admin.sh idpStatus
 ```
@@ -47,7 +48,7 @@ Note that Bob logs in with the email address, so users' `mail` domain must be li
 ## Cleanup
 
 ```bash
-./ad.sh uninstall                       # Deployment, Service, certs, Secrets, BuildConfig/ImageStream, ServiceAccount; keeps the PVC
+./ldap.sh uninstall                       # Deployment, Service, certs, Secrets, BuildConfig/ImageStream, ServiceAccount; keeps the PVC
 oc delete pvc samba-ad-data -n ibm-bob  # removes the directory data
 ```
 

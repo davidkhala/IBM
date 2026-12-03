@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 set -e
 
 bobStatus() {
@@ -18,7 +19,7 @@ configureIdp() {
 	cd ibm-bob-install-*
 	./bobctl configure-idp --config ../config/config-idp.yaml --dry-run
 	./bobctl configure-idp --config ../config/config-idp.yaml
-	
+
 	cd -
 }
 idpStatus() {
@@ -28,8 +29,9 @@ idpStatus() {
 
 open() {
 	# open bob portal
-	echo "https://$(oc get routes -n ibm-bob -o json | jq -r '.items[] | select(.spec.to.name=="bob-gateway") | .spec.host | select(startswith("bob."))' | head -1)"
-	xdg-open "https://$(oc get routes -n ibm-bob -o json | jq -r '.items[] | select(.spec.to.name=="bob-gateway") | .spec.host | select(startswith("bob."))' | head -1)"
+	local base_url="https://$(oc get routes -n ibm-bob -o json | jq -r '.items[] | select(.spec.to.name=="bob-gateway") | .spec.host | select(startswith("bob."))' | head -1)"
+	echo $base_url
+	xdg-open $base_url
 }
 # Trace a login by email: Keycloak authentication -> bob-authn permission query -> bob-admin SCIM provisioning
 # Usage: ./admin.sh loginTrace alice@example.com   (SINCE=30m adjusts the time range, default 15m)
