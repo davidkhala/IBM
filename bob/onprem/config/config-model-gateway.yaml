@@ -109,13 +109,7 @@ x-providers:
       api_key: env.ICA_API_KEY
     model_info:
       exposed: true
-      provider: google
-      family: gemini
-      max_input_tokens: 270000
-      max_output_tokens: 20000
-      supports_prompt_caching: true
       supports_vision: true
-      mode: chat
 
 # ── Models ────────────────────────────────────────────────────────────────────
 models:

@@ -43,7 +43,7 @@ bob:
   # bob.<instanceNamespace>.<externalDomain> and <service>.<instanceNamespace>.<externalDomain>.
   # On OpenShift it is detected automatically from the cluster ingress configuration.
   # Required on plain Kubernetes. It cannot be changed after installation.
-  externalDomain: apps-crc.testing # TODO example.ngrok.app|
+  externalDomain: ngrok.app # TODO "apps-crc.testing" | 
 
   # Enable Retrieval-Augmented Generation (RAG).
   # When true, OpenSearch is automatically included in the deployment and image mirroring.

@@ -1,0 +1,14 @@
+version: "3"
+endpoints:
+  - name: bob-portal
+    url: https://bob.ibm-bob.ngrok.app
+    upstream:
+      url: https://127.0.0.1:443
+  - name: bob-api
+    url: https://api.bob.ibm-bob.ngrok.app
+    upstream:
+      url: https://127.0.0.1:443
+  - name: bob-keycloak
+    url: https://bob-keycloak.ibm-bob.ngrok.app
+    upstream:
+      url: https://127.0.0.1:443

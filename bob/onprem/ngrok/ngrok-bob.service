@@ -1,0 +1,12 @@
+[Unit]
+Description=ngrok tunnels for IBM Bob On-Prem (CRC)
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/snap/bin/ngrok start --all --config %h/snap/ngrok/current/.config/ngrok/ngrok.yml --config %h/Documents/IBM/bob/onprem/ngrok/ngrok.yml --log=stdout --log-level=info
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
