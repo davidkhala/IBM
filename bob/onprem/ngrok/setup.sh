@@ -49,7 +49,10 @@ install() {
 	systemctl --user daemon-reload
 	systemctl --user restart "$SERVICE"
 }
-
+oc-login() {
+	local token=$1 # get by `oc whoami -t`
+	oc login --server=https://crc.ngrok.app --token=$token --insecure-skip-tls-verify=true
+}
 uninstall() {
 	systemctl --user stop "$SERVICE" 2>/dev/null || true
 	systemctl --user disable "$SERVICE" 2>/dev/null || true

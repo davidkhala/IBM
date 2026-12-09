@@ -93,5 +93,5 @@ bob:
       AWS_SECRET_ACCESS_KEY: ""   # AWS secret access key for Bedrock model access
       AZURE_API_KEY: ""           # API key for Azure OpenAI model access
       GEMINI_CREDENTIALS: ""      # Service-account JSON, base64-encoded, single line
-      ICA_API_KEY: "sk-8b7cd87ec1ec4abea38dca8c168453d8"    # API key for IBM Consulting Advantage
+      CODING_AGENT_API_KEY: ""    # Coding Agent API key of IBM Consulting Advantage
   

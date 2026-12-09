@@ -4,11 +4,39 @@ endpoints:
     url: https://bob.ibm-bob.ngrok.app
     upstream:
       url: https://127.0.0.1:443
+    traffic_policy:
+      on_tcp_connect:
+        - expressions:
+            - "!(conn.geo.country_code in ['HK', 'CN'])"
+          actions:
+            - type: deny
   - name: bob-api
     url: https://api.bob.ibm-bob.ngrok.app
     upstream:
       url: https://127.0.0.1:443
+    traffic_policy:
+      on_tcp_connect:
+        - expressions:
+            - "!(conn.geo.country_code in ['HK', 'CN'])"
+          actions:
+            - type: deny
   - name: bob-keycloak
     url: https://bob-keycloak.ibm-bob.ngrok.app
     upstream:
       url: https://127.0.0.1:443
+    traffic_policy:
+      on_tcp_connect:
+        - expressions:
+            - "!(conn.geo.country_code in ['HK', 'CN'])"
+          actions:
+            - type: deny
+  - name: crc-console
+    url: https://crc.ngrok.app
+    upstream:
+      url: https://127.0.0.1:6443
+    traffic_policy:
+      on_tcp_connect:
+        - expressions:
+            - "!(conn.geo.country_code in ['HK', 'CN'])"
+          actions:
+            - type: deny
