@@ -5,38 +5,47 @@ endpoints:
     upstream:
       url: https://127.0.0.1:443
     traffic_policy:
-      on_tcp_connect:
+      on_http_request:
         - expressions:
             - "!(conn.geo.country_code in ['HK', 'CN'])"
           actions:
             - type: deny
+              config:
+                status_code: 403
   - name: bob-api
     url: https://api.bob.ibm-bob.ngrok.app
     upstream:
       url: https://127.0.0.1:443
     traffic_policy:
-      on_tcp_connect:
+      on_http_request:
         - expressions:
             - "!(conn.geo.country_code in ['HK', 'CN'])"
           actions:
             - type: deny
+              config:
+                status_code: 403
+
   - name: bob-keycloak
     url: https://bob-keycloak.ibm-bob.ngrok.app
     upstream:
       url: https://127.0.0.1:443
     traffic_policy:
-      on_tcp_connect:
+      on_http_request:
         - expressions:
             - "!(conn.geo.country_code in ['HK', 'CN'])"
           actions:
             - type: deny
+              config:
+                status_code: 403
   - name: crc-console
     url: https://crc.ngrok.app
     upstream:
       url: https://127.0.0.1:6443
     traffic_policy:
-      on_tcp_connect:
+      on_http_request:
         - expressions:
             - "!(conn.geo.country_code in ['HK', 'CN'])"
           actions:
             - type: deny
+              config:
+                status_code: 403
