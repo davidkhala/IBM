@@ -8,6 +8,7 @@ endpoints:
       on_http_request:
         - expressions:
             - "!(conn.geo.country_code in ['HK', 'CN'])"
+            - "conn.client_ip.as.number != '17390'" # IBM Wifi ASN
           actions:
             - type: deny
               config:
@@ -20,6 +21,7 @@ endpoints:
       on_http_request:
         - expressions:
             - "!(conn.geo.country_code in ['HK', 'CN'])"
+            - "conn.client_ip.as.number != '17390'"  # IBM Wifi ASN
           actions:
             - type: deny
               config:
@@ -33,6 +35,7 @@ endpoints:
       on_http_request:
         - expressions:
             - "!(conn.geo.country_code in ['HK', 'CN'])"
+            - "conn.client_ip.as.number != '17390'"  # IBM Wifi ASN
           actions:
             - type: deny
               config:
@@ -45,6 +48,7 @@ endpoints:
       on_http_request:
         - expressions:
             - "!(conn.geo.country_code in ['HK', 'CN'])"
+            - "conn.client_ip.as.number != '17390'"  # IBM Wifi ASN
           actions:
             - type: deny
               config:
