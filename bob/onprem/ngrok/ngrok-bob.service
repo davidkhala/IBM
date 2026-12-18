@@ -1,5 +1,5 @@
 [Unit]
-Description=ngrok tunnels for IBM Bob On-Prem (CRC)
+Description=ngrok tunnels for IBM Bob On-Prem in CRC
 After=network-online.target
 
 [Service]
