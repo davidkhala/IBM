@@ -1,5 +1,3 @@
-
-
 # Route Report
 
 Type
